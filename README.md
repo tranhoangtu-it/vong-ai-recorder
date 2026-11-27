@@ -1,8 +1,20 @@
 # Vọng AI Recorder
 
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0--only-blue.svg?style=flat-square)](./LICENSE)
+[![Rust](https://img.shields.io/badge/Rust-1.78%2B-orange?style=flat-square&logo=rust&logoColor=white)](./Cargo.toml)
+[![UI: Slint](https://img.shields.io/badge/UI-Slint-2379F4?style=flat-square)](./vong-app/ui)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20%7C%20macOS-0078D4?style=flat-square)](./docs/development.md)
+
 > Cuộc họp đa ngôn ngữ. Không một câu bị bỏ sót.
 
 Desktop transcription app cho Windows 10/11 với real-time Vietnamese-first transcription, mic + speakers (loopback) capture, Whisper Base on-device (CPU/GPU), FTS5 tone-insensitive search. **Audio không bao giờ rời máy.**
+
+```mermaid
+flowchart LR
+  Audio["cpal WASAPI / Loopback (vong-audio)"] -->|"rtrb Ring + rubato 16kHz + earshot VAD"| Transcribe["Whisper Local / Soniox / OpenAI (vong-transcribe)"]
+  Transcribe -->|"NFC Segments + Timestamps"| Storage["SQLite FTS5 Search & Export (vong-storage)"]
+  Storage --> UI["Slint Desktop UI + Tray + Floating Pill (vong-app)"]
+```
 
 **Status**: 🟢 Phase 0-7 wired (Alpha). MVP 0.1 production-ready candidate.
 **Primary platform**: Windows 10/11. macOS scaffolding compiles but features paused.
@@ -211,7 +223,7 @@ Sectigo OV (~$200/yr) or DigiCert EV (~$500/yr) Authenticode certificate.
 
 ## License
 
-AGPL-3.0-only cho OSS core. Pro tier (future) sẽ proprietary.
+OSS core is licensed under [GNU Affero General Public License v3.0 (`AGPL-3.0-only`)](./LICENSE) (matching `Cargo.toml`). Commercial/Pro tier options remain planned under a separate EULA.
 
 ⚠️ Slint dual-licensed (GPL-3.0 / Commercial). Sử dụng Slint GPL-3.0 cho free tier. Pro tier require Slint Royalty-free Commercial license — pending decision (plan v2 blocker #1).
 

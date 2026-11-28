@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img" aria-label="Vong AI Recorder Quickstart Overview">
+  <defs>
+    <linearGradient id="vbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#172033"/>
+    </linearGradient>
+    <linearGradient id="vbar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+  </defs>
+  <rect width="880" height="340" rx="14" fill="url(#vbg)"/>
+  <rect x="1" y="1" width="878" height="338" rx="13" fill="none" stroke="#283548" stroke-width="1.5"/>
+  <rect x="0" y="0" width="880" height="4" rx="2" fill="url(#vbar)"/>
+  <circle cx="28" cy="24" r="6" fill="#ff5f56"/>
+  <circle cx="48" cy="24" r="6" fill="#ffbd2e"/>
+  <circle cx="68" cy="24" r="6" fill="#27c93f"/>
+  <text x="92" y="29" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">Vọng AI Recorder — Windows-first Vietnamese Speech-to-Text (Rust + Slint)</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">
+    <text x="28" y="66" fill="#4ade80">&gt; git clone https://github.com/tranhoangtu-it/vong-ai-recorder.git &amp;&amp; cd vong-ai-recorder/app</text>
+    <text x="28" y="88" fill="#4ade80">&gt; cargo build --release --features vulkan &amp;&amp; .\target\release\vong.exe</text>
+    <text x="28" y="114" fill="#7dd3fc">[vong-audio]  cpal WASAPI mic + loopback capture · rtrb ring · earshot VAD active</text>
+    <text x="28" y="136" fill="#c4b5fd">[transcribe]  Whisper ggml-base.bin (Vulkan GPU 0.15-1.2s) | Soniox | OpenAI BYOK</text>
+    <text x="28" y="158" fill="#fde047">[fts5-search] query="viet" -&gt; matches "Việt" (NFC normalized · remove_diacritics 2)</text>
+    <text x="28" y="180" fill="#4ade80">[shortcuts]   Ctrl+Shift+R Toggle Window · Ctrl+Shift+V Voice Typing · Tray + Pill</text>
+  </g>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
+    <rect x="28" y="210" width="194" height="100" rx="10" fill="#111a2c" stroke="#283548"/>
+    <text x="44" y="238" fill="#38bdf8" font-size="13" font-weight="700">WASAPI + Loopback</text>
+    <text x="44" y="262" fill="#e2e8f0" font-size="12">Hot-swap mic / system</text>
+    <text x="44" y="284" fill="#94a3b8" font-size="12">MMCSS RT + earshot VAD</text>
+
+    <rect x="238" y="210" width="194" height="100" rx="10" fill="#111a2c" stroke="#283548"/>
+    <text x="254" y="238" fill="#22c55e" font-size="13" font-weight="700">On-Device Whisper</text>
+    <text x="254" y="262" fill="#e2e8f0" font-size="12">Audio stays local</text>
+    <text x="254" y="284" fill="#94a3b8" font-size="12">CPU / Vulkan / Metal GPU</text>
+
+    <rect x="448" y="210" width="194" height="100" rx="10" fill="#111a2c" stroke="#283548"/>
+    <text x="464" y="238" fill="#f59e0b" font-size="13" font-weight="700">Vietnamese FTS5</text>
+    <text x="464" y="262" fill="#e2e8f0" font-size="12">Tone-insensitive search</text>
+    <text x="464" y="284" fill="#94a3b8" font-size="12">Markdown &amp; SRT export</text>
+
+    <rect x="658" y="210" width="194" height="100" rx="10" fill="#111a2c" stroke="#283548"/>
+    <text x="674" y="238" fill="#a855f7" font-size="13" font-weight="700">Voice Typing &amp; AI</text>
+    <text x="674" y="262" fill="#e2e8f0" font-size="12">Ctrl+Shift+V any app</text>
+    <text x="674" y="284" fill="#94a3b8" font-size="12">100-term custom dict</text>
+  </g>
+</svg>

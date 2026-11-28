@@ -9,6 +9,17 @@
 
 Desktop transcription app cho Windows 10/11 với real-time Vietnamese-first transcription, mic + speakers (loopback) capture, Whisper Base on-device (CPU/GPU), FTS5 tone-insensitive search. **Audio không bao giờ rời máy.**
 
+<div align="center">
+
+![Vọng AI Recorder Quickstart](assets/quickstart-demo.svg)
+
+</div>
+
+```powershell
+# Quick start on Windows (CPU-only Whisper; add `--features vulkan` for GPU acceleration)
+git clone https://github.com/tranhoangtu-it/vong-ai-recorder.git && cd vong-ai-recorder/app && cargo build --release && .\target\release\vong.exe
+```
+
 ```mermaid
 flowchart LR
   Audio["cpal WASAPI / Loopback (vong-audio)"] -->|"rtrb Ring + rubato 16kHz + earshot VAD"| Transcribe["Whisper Local / Soniox / OpenAI (vong-transcribe)"]
